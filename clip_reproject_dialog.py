@@ -11,9 +11,9 @@ from .error_handling import log_message
 from .processor import Processor
 
 FORM_CLASS, _ = uic.loadUiType(
-    os.path.join(os.path.dirname(__file__), 'clip_reproject_dialog_base.ui'),
+    os.path.join(os.path.dirname(__file__), "clip_reproject_dialog_base.ui"),
     from_imports=True,
-    import_from='clip_reproject',
+    import_from="clip_reproject",
 )
 
 
@@ -35,18 +35,18 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
 
     def parameters(self):
         return {
-            'osm_folder': self.osm_path.filePath().strip(),
-            'adm_file': self.adm_shp.filePath().strip(),
-            'field_name': self.field_name.text().strip(),
-            'field_value': self.field_value.text().strip(),
-            'epsg_text': self.epsg_code.text().strip(),
-            'output_folder': self.result_path.filePath().strip(),
-            'show_results': self.show_results.isChecked(),
+            "osm_folder": self.osm_path.filePath().strip(),
+            "adm_file": self.adm_shp.filePath().strip(),
+            "field_name": self.field_name.text().strip(),
+            "field_value": self.field_value.text().strip(),
+            "epsg_text": self.epsg_code.text().strip(),
+            "output_folder": self.result_path.filePath().strip(),
+            "show_results": self.show_results.isChecked(),
         }
 
     def schedule_validation(self, *_):
         self.ok_button.setEnabled(False)
-        self.validation_status.setText('Проверка данных…')
+        self.validation_status.setText("Проверка данных…")
         self.timer.start()
 
     def validate_inputs(self):
@@ -56,14 +56,15 @@ class ClipReprojectDialog(QtWidgets.QDialog, FORM_CLASS):
             return str(error)
         except Exception:
             import traceback
+
             log_message(traceback.format_exc())
-            return 'Ошибка проверки данных. См. журнал Clip Reproject.'
-        return ''
+            return "Ошибка проверки данных. См. журнал Clip Reproject."
+        return ""
 
     def refresh_validation(self):
         error = self.validate_inputs()
         self.ok_button.setEnabled(not error)
-        self.validation_status.setText(error or 'Данные проверены. Можно начать обработку.')
+        self.validation_status.setText(error or "Данные проверены. Можно начать обработку.")
         return not error
 
     def showEvent(self, event):
