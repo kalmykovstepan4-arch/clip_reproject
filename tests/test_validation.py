@@ -42,7 +42,7 @@ def test_valid_inputs(validation_data):
     assert len(layers) == 1
     assert target_crs == crs.fromEpsgId.return_value
     assert output == params["output_folder"]
-    layer.selectByExpression.assert_called_once_with('"ref" = \'RU-NVS\'')
+        layer.selectByExpression.assert_called_once_with("\"ref\" = 'RU-NVS'")
 
 
 @pytest.mark.parametrize("value", ["abc", "", "0", "-1"])
