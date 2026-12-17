@@ -16,7 +16,7 @@ from qgis.core import (
 
 class Processor:
     """Проверка входных данных и выполнение геообработки."""
-    
+
     @staticmethod
     def validate(params, create_output=False):
         """Проверяет входные параметры геообработки.
